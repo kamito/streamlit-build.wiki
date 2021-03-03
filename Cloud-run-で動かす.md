@@ -96,10 +96,7 @@ FROM python:3
  RUN pip install --upgrade setuptools
 
  RUN mkdir /app
-
- COPY lib/ /app/lib/
- RUN ls -la /app/lib
- COPY requirements.txt /app/
+ COPY requirements.txt /app/requirements.txt
  RUN pip install --requirement /app/requirements.txt
 
 
@@ -115,13 +112,13 @@ FROM python:3
 このときのGCPサービスIDは自身で利用しているサービスIDを利用してください.
 
 ```sh
-$ docker build -t gcr.io/gcp-project-id/streamklit-example-001:0.0.1
+$ docker build -t gcr.io/gcp-project-id/streamlit-example-001:0.0.1
 ```
 
 push する.
 
 ```sh
-$ docker push gcr.io/gcp-project-id/streamklit-example-001:0.0.1
+$ docker push gcr.io/gcp-project-id/streamlit-example-001:0.0.1
 ```
 
 ## Cloud run へのデプロイ
@@ -129,7 +126,7 @@ $ docker push gcr.io/gcp-project-id/streamklit-example-001:0.0.1
 Docker イメージをビルドして push までしたらそのイメージを Cloud run にデプロイする.
 
 ```sh
-$ gcloud run deploy streamlit-example --image gcr.io/gcp-project-id/streamklit-example-001:0.0.1 --platform managed --project gcp-project-id --region us-central1
+$ gcloud run deploy streamlit-example --image gcr.io/gcp-project-id/streamlit-example-001:0.0.1 --platform managed --project gcp-project-id --region us-central1
 ```
 
 デプロイ完了したら表示された URL にアクセスして確認する.
